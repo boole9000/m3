@@ -1,0 +1,75 @@
+.TH M3 1 "August 2025 Version 1.0.0" 
+.SH m3 
+m3 \- ncurses mpd remote 
+.SH DESCRIPTION
+.B m3 
+is an ncurses GUI that controls mpd playback and selection
+.SH CONTROLS 
+.B MOUSE 
+\- Left and right click allows interaction with buttons 
+.PP
+.B SPACE 
+\- pause or unpause
+.PP
+.B BACKSPACE 
+\- Skip to the previous track in the queue
+.PP
+.B ENTER
+\- Skip to the next track in the queue
+.PP
+.B G 
+\- Skip to a track by its number, follows a number 
+.PP
+.B S 
+\- Shuffle the queue 
+.PP
+.B R 
+\- Repeat the track
+.PP 
+.B E 
+\- Loop the queue 
+.PP
+.B A 
+\- Select an album 
+.PP
+.B L 
+\- Seek 10 seconds forward 
+.PP
+.B H 
+\- Seek 10 seconds back
+.PP
+.B J 
+\- Seek 1 minute forward 
+.PP
+.B K 
+\- Seek 1 minute back 
+.PP
+.B / 
+\- When in menu, select a playlist by name 
+.PP
+.B TAB 
+\- When in menu, add selected playlist to queue 
+.PP
+.B Q 
+\- close the program
+.SH CONFIGURATION
+Configuration is done by editing the source code and recompiling,
+there is a file called config.c which contains some options 
+and instructions on how to edit them. 
+.SH KNOWN ISSUES 
+Mouse input is not always detected on the right side of the screen, 
+this is caused by old libraries which didn't account for wide screens.
+The limit is usually 222 characters past the left edge.
+This problem can be fixed by using a modern terminal emulator.
+
+Certain uncommon ascii characters cause formatting issues in the info window.
+This has no bearing on any other window functionality. 
+.SH SUPPORT
+If you're having issues, you can send an email to b00le@protonmail.com with "m3" as the subject line,
+and I'll try to help you out. 
+.SH AUTHOR 
+m3 was written by Andrew Langman in his spare time
+.SH COPYRIGHT
+Copyright (c) [2025] [Andrew James Langman]
+.PP
+Licensed under the Zlib license, a copy of which has been provided alongside the source code 

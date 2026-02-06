@@ -1,0 +1,82 @@
+
+
+m3 Version 1.0.0 - August 2025 
+
+
+DEPENDENCIES:
+	
+	Music player Daemon (mpd), Tested on mpd 0.23.5
+	mpc (mpd command line client).
+	GCC
+	GNU Make
+	C Standard Library 2001 or greater, with POSIX extensions.
+	Ncurses (1995+)
+
+
+INSTALLATION:
+
+	Edit the variables in the 'config.c' file to your preference.
+	Run 'make' in the source directory to generate the executable		
+	Run 'sudo make install' to install the program to /usr/local/bin.	
+	'make install' will also install the manpage to /usr/share/man/man1/.	
+	If you're getting linker errors during compilation that mention 'libtinfo' uncomment -ltinfo in the makefile
+	If you're still getting errors, you may need to install ncurses, ncurses-dev, or the C standard library. 
+
+
+CONFIGURATION:
+
+	Configuration is done by editing the source code and recompiling.
+	The configuration file config.c has some handy global variables for easy editing. 
+	Colour is configurable, but be aware that different terminals will show different colours.
+
+
+KNOWN ISSUES:
+
+	"I can't click the next button!"	
+	On certain systems, mouse input won't be detected when the X value is greater than 222 
+	This has to do with the terminal's implementation, and there's not much I can do about it.
+
+	"My top window is all messed up!"
+	Certain uncommon ascii characters can corrupt the window for some reason.
+	I don't know why this happens, but it only affects the top window.
+	The rest of the program will continue to function normally.	
+
+COMMON PROBLEMS:	
+
+	"I can't start the program, I keep getting the "cannot start mpd" message"
+	Before you do anything else, try and start the program again, sometimes mpd takes time.
+	If that didn't work, your implementation of mpd is likely broken for some reason.
+	You could try reinstalling mpd, checking the file permissions for the executable,
+	or making sure mpd has been configured properly.
+	You should also check to make sure mpc has been installed properly
+
+	
+	"The program starts, but nothing plays, the pause button doesn't change"
+	This means that mpd has successfully started, but is unable to play your music for whatever reason.
+	This is most likely misconfigured audio. Check you mpd.conf file, and try testing mpc from the command line.
+	Try using other audio players like aplay or mpv, and see if they work. 
+
+	
+	"None of my playlists are showing up in the Album menu"
+	Check the return of the command "mpc lsplaylists" and see if any of your playlists are recognized.
+	If they're not there, you need to reconfigure your mpd playlists directory.
+	Also make sure all your playlist files have the .m3u filename extension.
+	If mpc lsplaylists DOES return a list of playlists, 
+	check to make sure none of your playlists have extremely long names,
+	names containing special characters, or names that start with a space.
+
+
+	"mpd skips forward a second or so everytime I pause and unpause"
+	This is caused by mpd discarding buffered sound output, it can be mitigated by
+	changing the "buffer_time" value in your mpd.conf, it should be defined within your audio_output.
+	buffer_time	"25000"		#A reasonable value, the default is usually 50000.	
+	Note that this will increase your CPU usage.
+
+	
+	Still having issues? Email me at b00le@protonmail.com with 'm3' as the subject line, and I'll try to help you out.
+
+
+LICENSE:
+	Licensed under the Zlib license, a copy of which has been provided alongside the source code.
+
+

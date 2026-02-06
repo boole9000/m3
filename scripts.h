@@ -1,0 +1,13 @@
+extern int misPlaying();
+extern int mctime();
+extern char *mgetInfo(int, int);
+extern void mnext();
+extern void mprev();
+extern void mpause();
+extern void mque(char *);
+extern void aque(char *);
+extern void mseek(unsigned int);
+extern void mskip(unsigned int);
+extern void mshuffle();
+extern int echomgr(int);
+extern int repmgr(int);

@@ -1,0 +1,14 @@
+extern const int infoWinc;
+extern const int prevWinc;
+extern const int nextWinc;
+extern const int pauseWinc;
+extern const int progBarc;
+extern const int shuffleWinc;
+extern const int quitWinc;
+extern const int albumWinc;
+extern const int menuWinc;
+extern const int backgroundc; 
+extern const unsigned int gfresh;
+extern const unsigned int gflash;
+extern unsigned int dats;
+extern char *confdir;
